@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupplyFlow Authentication</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and modern styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'sf-primary': '#009688', // Teal/Professional Green for SupplyFlow
+                        'sf-secondary': '#007BFF', // Blue for secondary actions
+                        'sf-background': '#F4F7F9',
+                        'sf-card': '#FFFFFF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensuring full viewport height and setting the base background */
+        body {
+            background-color: #F4F7F9;
+        }
+        /* Custom styles for the password show/hide icon */
+        .password-toggle {
+            cursor: pointer;
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF; /* gray-400 */
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex items-center justify-center p-4">
+
+    <!-- Authentication Container -->
+    <div id="auth-container" class="w-full max-w-md bg-sf-card rounded-xl shadow-2xl p-6 sm:p-8 space-y-6 transition-all duration-500">
+        
+        <!-- Header -->
+        <div class="text-center">
+            <h1 class="text-4xl font-extrabold text-sf-primary tracking-tight">SupplyFlow</h1>
+            <h2 id="form-title" class="text-2xl font-semibold text-gray-800 mt-4">Welcome Back</h2>
+            <p id="form-subtitle" class="text-sm text-gray-500 mt-1">Access your supply chain management platform.</p>
+        </div>
+
+        <!-- Form Area (Swaps content based on state) -->
+        <form id="auth-form" class="space-y-4">
+            <!-- Form content will be injected here by JavaScript -->
+        </form>
+        
+        <!-- Footer Links/Switchers -->
+        <div class="text-center text-sm">
+            <p id="footer-text" class="text-gray-600">
+                Don't have an account? 
+                <button type="button" onclick="showRegister()" class="text-sf-primary font-medium hover:text-sf-secondary transition duration-150">
+                    Register Now
+                </button>
+            </p>
+        </div>
+
+        <!-- Message Box for Alerts (Replaces alert()) -->
+        <div id="message-box" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-lg p-6 max-w-sm w-full shadow-2xl space-y-4">
+                <h3 id="message-title" class="text-lg font-semibold text-gray-800"></h3>
+                <p id="message-body" class="text-gray-600"></p>
+                <button onclick="hideMessage()" class="w-full py-2 bg-sf-primary text-white font-semibold rounded-lg hover:bg-sf-secondary transition">OK</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
